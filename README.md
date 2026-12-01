@@ -1,125 +1,105 @@
 # Sujin Roh — UX/UI Portfolio
 
-React + TypeScript + Vite를 사용하는 개인 포트폴리오입니다.
-현재는 **STEP 03 ABOUT 구현 완료** 상태입니다. SELECTED WORKS, CONTACT, FOOTER는 아직 구현하지 않았습니다.
+노수진의 경력과 디자인 프로젝트를 소개하는 React + TypeScript + Vite 기반 단일 페이지 포트폴리오입니다. 일반 CSS를 사용하며 콘텐츠는 `src/data`에서 관리합니다.
 
-## 실행
-
-프로젝트 폴더의 VSCode 터미널에서 실행합니다.
+## 시작하기
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-이미 패키지가 설치되어 있다면 `npm run dev`만 실행합니다.
-터미널에 표시되는 Local 주소(기본 `http://localhost:5173`)를 브라우저에서 엽니다.
-서버 종료는 `Ctrl+C`입니다.
+터미널에 표시되는 로컬 주소로 접속합니다. 종료는 `Ctrl+C`입니다. Node.js 버전 요구사항은 설치된 Vite의 `node_modules/vite/package.json` 내 `engines`를 확인하세요.
 
-```sh
-npm run lint      # ESLint 코드 검사
-npm run typecheck # TypeScript 검사
-npm run build     # 타입 검사 + dist 폴더에 프로덕션 빌드
-npm run preview   # 빌드 결과 로컬 확인
-```
+| 명령 | 용도 |
+| --- | --- |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run typecheck` | TypeScript 검사 |
+| `npm run lint` | ESLint 검사 |
+| `npm run build` | 타입 검사 및 `dist/` 빌드 |
+| `npm run preview` | 빌드 결과 로컬 확인 |
 
-새 환경에서 잠금 파일과 동일하게 설치하려면 `npm ci`를 사용합니다.
-Vite 실행에는 Node.js 20.19+ 또는 22.12+가 필요합니다. 초기 작업 환경은 Node 26입니다.
+## 구현된 기능
 
-## 구조
+- **Header / Hero**: 섹션 앵커 메뉴, 마우스 위치에 따른 인물 사진 전환, 스크롤에 연동되는 Hero → About 전환.
+- **About**: 소개, 학력, 경력, 자격증, 스킬 아이콘, ABOUT ME 사진 슬라이드쇼와 FAQ. FAQ는 첫 항목이 열린 상태로 시작하며 한 번에 하나만 펼쳐집니다.
+- **Work**: 6개 프로젝트 카드. 앞의 5개는 영상·역할·기여도·도구·관련 링크를 제공하는 상세 모달이며, 영상미술 카드는 YouTube 외부 링크입니다.
+- **Contact**: 이메일 링크와 Formspree 문의 폼. 필수 입력·이메일 검증, 전송 중 중복 제출 방지, 20초 제한, 성공·실패 안내를 제공합니다.
+- **Footer**: PDF 다운로드, Storytelling Portfolio, Back to Top.
+- **고정 링크**: 화면 오른쪽 아래에 Portfolio PDF → Storytelling Portfolio 순서로 세로 배치됩니다. 헤더와 함께 아래로 스크롤하면 숨겨지고 위로 스크롤하면 나타납니다.
+
+반응형 레이아웃, 키보드 포커스, 모달 Esc 닫기·포커스 복귀, 동작 줄이기 설정을 지원합니다. 슬라이드쇼는 마우스나 키보드 포커스가 머물 때 자동 전환을 멈추며 별도 일시정지 버튼도 제공합니다.
+
+## 파일 구조
 
 ```text
-docs/project_guidelines.md  프로젝트 기준 및 추후 결정 사항
-public/                    변환 없이 제공할 정적 파일 (현재 비어 있음)
+public/                    PDF 및 파비콘
 src/
-  assets/                  이미지 등 번들 자산 (현재 비어 있음)
-  components/              향후 공통 UI (현재 비어 있음)
-  data/
-    profile.ts             제공된 기본 프로필
-    projects.ts            프로젝트 데이터 자리 (빈 배열)
-    README.md              데이터 작성 원칙
-  styles/
-    fonts.css              Inter Latin 로컬 폰트 선언
-    tokens.css             색상, 폰트, 간격, 포커스 토큰
-    global.css             기본 스타일 및 Reduced Motion
-  types/portfolio.ts       UI와 독립적인 데이터 타입
-  App.tsx / App.css        초기 설정 확인 화면
-  main.tsx                 React 진입점 및 CSS/폰트 로딩
-index.html                 한국어 문서, title 및 description
-eslint.config.js           TypeScript / React Hooks / Refresh 검사
-tsconfig*.json             엄격한 타입 검사 및 빌드 설정
-vite.config.ts             React Vite 플러그인
-package.json               패키지 및 실행 명령
-package-lock.json          설치 버전 고정
+  assets/                  인물·슬라이드·프로젝트 이미지, 영상, 스킬 아이콘
+  components/
+    Header/                섹션 메뉴
+    Hero/                  인트로 비주얼과 Storytelling 링크
+    HeroAbout/             스크롤 전환 및 관련 테스트
+    About/                 프로필, 슬라이드쇼, FAQ
+    Works/                 프로젝트 카드와 상세 모달
+    Contact/               문의 폼, 검증·전송 로직 및 테스트
+    Footer/                하단 링크
+  data/                    프로필, 소개, 슬라이드, 프로젝트 데이터
+  styles/                  공통 스타일, 폰트, 디자인 토큰
+  types/portfolio.ts       콘텐츠 데이터 타입
+  App.tsx / App.css        페이지 조합과 고정 링크
+  main.tsx                 React 진입점
+index.html                 제목, 설명, 파비콘
+vite.config.ts             Vite 설정
 ```
 
-## 스타일과 폰트
+## 콘텐츠 수정
 
-- 일반 CSS 사용. 클래스·일반 변수·함수·데이터 키는 snake_case.
-- 컴포넌트/타입은 PascalCase, React 및 외부 API 이름은 공식 문법 유지.
-- Inter Variable의 Latin 폰트만 패키지에서 불러와 사이트와 함께 제공합니다. Google Fonts 요청은 없습니다.
-- 한글은 Apple SD Gothic Neo → Malgun Gothic → Noto Sans KR → 시스템 폰트 순으로 사용합니다. 한글 폰트는 별도 다운로드하지 않습니다.
-- `@fontsource-variable/inter` 폰트는 패키지에 포함된 OFL 라이선스를 따릅니다.
-- 기본 테마는 Light Mode이며 CSS 변수로 확장할 수 있습니다.
+| 수정할 내용 | 파일 |
+| --- | --- |
+| 이메일, Storytelling URL | `src/data/profile.ts` |
+| 소개, 학력·경력·자격증, 스킬, FAQ | `src/data/about.ts` |
+| ABOUT ME 사진·설명·순서 | `src/data/about_slides.ts` |
+| 프로젝트 설명·기여도·이미지·영상·링크 | `src/data/projects.ts` |
+| 색상, 여백, 폰트 토큰 | `src/styles/tokens.css` |
+| 페이지 제목, 검색 설명 | `index.html` |
 
-## STEP 02 구현 및 브라우저 확인
+프로젝트 데이터 편집 규칙은 [src/data/README.md](src/data/README.md)를 참고하세요. CSS 클래스와 일반 변수·함수는 snake_case, 컴포넌트와 타입은 PascalCase를 사용합니다.
 
-- `src/components/Header/`: 중앙 정렬 메뉴. Home은 #home으로 이동합니다. 나머지는 준비 중인 비활성 링크이며 향후 앵커는 데이터에 보관합니다.
-- `src/components/Hero/`: 사진과 타이포를 하나의 비율 고정 그룹으로 구성합니다. 페이지는 세로 Flex, HERO는 남은 높이를 채우는 Grid로 그룹 전체를 정중앙에 배치합니다.
-- 사진은 그룹 내부 절대 위치, 텍스트는 z-index 1입니다. `--portrait_position`으로 사진 크롭 위치를 조정합니다.
-- 그룹 너비는 화면 너비와 높이에 맞춰 제한하고, 글자는 그룹 기준 cqw 단위로 비례 조절합니다. 매우 낮은 화면에서는 최소 높이를 유지하며 세로 스크롤을 허용합니다.
-- 마우스가 HERO 너비의 58%를 넘으면 두 번째 사진, 42%보다 왼쪽이면 첫 번째 사진으로 바뀝니다. 최소 전환 간격은 400ms입니다.
-- 매 움직임마다 React 상태를 변경하지 않고 전환 시에만 data 속성을 변경합니다. 영역을 벗어나거나 입력/동작 설정이 바뀌면 첫 사진으로 복귀합니다.
-- 터치 및 Reduced Motion 환경에서는 첫 사진만 표시합니다. 두 이미지는 동일 인물의 대체 표현으로 하나의 접근 가능한 이미지 설명을 공유합니다.
-- Storytelling URL은 `src/data/profile.ts`에서 공통 관리합니다.
-- 새 패키지는 설치하지 않았습니다. 제공된 PNG 원본을 사용합니다.
+Inter Latin 폰트는 패키지에서 로컬로 제공하며 한글은 시스템 폰트를 사용합니다.
 
-확인 항목:
-1. 1440px, 768px, 375px 및 320px 너비에서 메뉴와 Portfolio가 잘리지 않는지 확인합니다.
-2. 전체 비주얼 그룹이 헤더 아래 영역의 중앙에 있고 외부 링크가 오른쪽 하단에 있는지 확인합니다.
-3. 마우스를 좌우로 움직일 때 사진 위치는 고정되고 이미지만 교체되는지 확인합니다.
-4. 모바일 및 동작 줄이기 설정에서 첫 번째 사진이 유지되는지 확인합니다.
-5. Tab으로 Home과 외부 링크의 포커스를 확인하고, 외부 링크가 새 탭에서 열리는지 확인합니다.
+### PDF 교체
 
-ESLint, TypeScript, 프로덕션 빌드 통과. 연결 가능한 브라우저가 없어 실제 화면 검수는 미완료입니다.
-다음 섹션은 별도 요청을 받은 후 구현합니다. SSG, Formspree, PDF, 배포는 아직 추가하지 않았습니다.
+`public/portfolio.pdf`를 새 파일로 교체하면 됩니다. PDF는 웹페이지에서 자동 생성하지 않으며, 화면의 내용 변경이 PDF에 자동 반영되지 않습니다.
 
-## 의존성 검사 메모
+고정 링크와 푸터에서 같은 파일을 다운로드합니다. 저장 파일명은 `Sujin_Roh_Portfolio.pdf`이며 링크는 각각 `src/App.tsx`, `src/components/Footer/Footer.tsx`에 있습니다. 배포본에 반영하려면 PDF를 포함해 다시 빌드·배포하세요.
 
-초기 설치의 `npm audit`에서 ESLint 계열 개발 의존성의 `minimatch` 관련 중간 위험도 경고 12건이 보고되었습니다.
-호환성을 깨뜨리는 강제 다운그레이드나 메이저 버전 override는 적용하지 않았습니다.
-해당 도구는 배포된 앱의 실행 코드에는 포함되지 않으며, 후속 호환 업데이트 시 다시 확인합니다.
+### 문의 폼 설정
 
-## STEP 03 — ABOUT
+`.env.example`을 참고해 프로젝트 루트에 `.env.local`을 만들고 사용할 Formspree endpoint를 입력합니다.
 
-- `src/data/about.ts`: 소개, 학력, 경력, 자격증, 스킬 그룹, FAQ 질문/답변 및 사진 데이터. React에 의존하지 않아 PDF 페이지에서 재사용할 수 있습니다.
-- `src/types/portfolio.ts`: ProfileEntry, Skill, SkillGroup, FaqItem, ProfileImage 타입 추가.
-- `src/components/About/About.tsx`: 소개 및 데이터 기반 프로필/스킬 렌더링.
-- `src/components/About/Faq.tsx`: 기본 전체 닫힘, 한 번에 하나만 열림. 네이티브 버튼으로 Enter/Space 조작, aria-expanded/aria-controls 연결. 답변 영역은 닫힐 때 접근성 트리에서도 제외됩니다. 열릴 때 짧은 페이드, Reduced Motion에서는 효과 없음.
-- `src/components/About/About.css`: 전용 클래스 범위, 4열 → 1088px 이하 2열 → 640px 이하 1열. FAQ도 모바일에서 사진/질문 세로 배치.
-- `src/App.tsx`, `src/App.css`: ABOUT 연결 및 기존 헤더 60px를 제외한 첫 화면 높이 보존. HERO 소스/스타일과 HEADER 스타일은 유지했습니다.
-- HEADER About 메뉴만 활성화했습니다.
+```dotenv
+VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/실제폼ID
+```
 
-추후 필요한 자료: FAQ 사진(파일명, 대체 텍스트), 네 질문의 최종 답변, 사용 가능한 스킬 로고 자산. 현재 사진은 명시적 빈 영역, 답변은 ‘답변 준비 중입니다.’, 스킬은 로고가 아닌 텍스트 약자로 표시합니다.
+현재 `Contact.tsx`는 환경변수가 없거나 빈 문자열이면 코드에 지정된 기본 endpoint를 사용합니다. 비어 있지 않은 값이 올바른 Formspree URL 형식이 아니면 제출 버튼이 비활성화됩니다. 빈 값으로 제출을 끌 수는 없습니다.
 
-검증: ESLint, TypeScript, 프로덕션 빌드 통과. 실제 브라우저 검수는 미완료입니다. `npm run dev` 후 1440px / 768px / 375px에서 열 재배치, 가로 넘침, About 메뉴 이동, Tab 및 Enter/Space로 FAQ 동작을 확인하세요.
+환경변수 변경 후 개발 서버를 재시작하세요. 배포 환경변수는 빌드 시 반영되므로 다시 빌드해야 합니다. Formspree 폼의 수신 설정과 이메일 인증은 해당 대시보드에서 관리합니다. 실제 수신 여부는 별도 전송 확인이 필요합니다.
 
-## CONTACT / Formspree 설정
+## 검증
 
-1. Formspree 대시보드에서 폼을 만들고 수신 이메일 인증을 완료합니다.
-2. `.env.example`을 참고해 프로젝트 루트에 `.env.local`을 만들고, 대시보드의 실제 endpoint를 `VITE_FORMSPREE_ENDPOINT` 값으로 입력합니다. 주소는 `https://formspree.io/f/` 뒤에 실제 폼 ID가 오는 형식입니다.
-3. 개발 서버를 재시작합니다. 배포 환경에도 같은 환경변수를 등록한 뒤 다시 빌드/배포합니다. Vite 환경변수는 빌드 시 포함됩니다.
+```sh
+npm run lint
+npm run build
+node --experimental-strip-types --test src/components/Contact/contact_form.test.mjs src/components/HeroAbout/scroll_timeline.test.mjs
+```
 
-값이 비어 있거나 올바른 Formspree 주소가 아니면 제출 버튼은 비활성화됩니다. 개발 환경에는 설정 안내가 표시되고, 방문자에게는 이메일 문의를 안내합니다. 이 endpoint는 공개 폼 주소이며 API 비밀키를 입력하지 않습니다. `.env.local`은 Git에서 제외됩니다.
+테스트 실행에는 TypeScript stripping을 지원하는 Node.js가 필요합니다. 테스트는 문의 폼 로직과 스크롤 계산을 확인하며, 실제 이메일 수신이나 브라우저 화면을 검증하지는 않습니다.
 
-폼은 추가 라이브러리 없이 JSON POST와 `Accept: application/json`으로 전송합니다. 필수/이메일 검증, 요청 중 잠금, 20초 시간 제한, 성공 시 초기화, 실패 시 입력 유지 및 재시도를 지원합니다.
-공식 참고: https://formspree.io/blog/type-safe-form-pipeline/
+화면 변경 후에는 데스크톱·모바일에서 가로 넘침, 키보드 이동, FAQ·슬라이드쇼·모달, 스크롤에 따른 고정 링크 동작과 PDF 다운로드를 확인하세요.
 
-### 확인 방법
+## 배포
 
-- `npm run build`, `npm run lint`
-- `node --experimental-strip-types --test src/components/Contact/contact_form.test.mjs` (Node의 TypeScript stripping 지원 필요)
-- 실제 endpoint 연결 후: 실제 이메일 수신, 제출 중 연속 클릭 차단, 성공 시 초기화, 실패/오프라인 시 입력 유지 및 재시도.
-- 브라우저: 데스크톱 2열/태블릿·모바일 1열, Tab 탐색·오류 필드 포커스, 스크린리더 상태 안내, Reduced Motion에서 등장 효과 및 Back to Top, 기존 HERO 스크롤 동작.
+`npm run build`로 생성한 `dist/`를 정적 호스팅에 배포합니다. `public/`의 PDF와 파비콘도 빌드 결과에 포함됩니다. 하위 경로에 배포할 경우 `vite.config.ts`의 `base`를 배포 경로에 맞추세요.
 
-CONTACT와 Footer는 `src/data/profile.ts`의 공통 이메일/Storytelling URL을 재사용합니다. Back to Top은 `#home`으로 키보드 포커스를 이동하고 최상단으로 스크롤합니다.
+현재 클라이언트 렌더링 방식이며 별도 백엔드나 SSG는 없습니다. canonical URL, Open Graph 이미지, sitemap은 아직 추가하지 않았습니다. `docs/project_guidelines.md`에는 초기 단계의 계획이 남아 있으므로 현재 구현 현황은 이 README와 소스를 기준으로 확인하세요.
