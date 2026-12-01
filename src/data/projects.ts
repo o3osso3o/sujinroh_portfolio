@@ -50,7 +50,7 @@ export const projects: Project[] = [
     project_type: 'Global Website Renewal',
     video_url: simmons_video,
     video_ratio: '20 / 11',
-    process_url: 'https://www.figma.com/deck/Wv4K9ZYxfVncdq5bQIzAKR/-%ED%8C%80%ED%94%8C1-4%EC%A1%B0--%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C_SIMMONS-%EC%84%B8%EA%B8%B0%EC%B0%A8%EC%9D%B4-?node-id=4001-539&viewport=11%2C-81%2C0.4&t=sHrZzGvSrSahfk6F-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
+    process_url: 'https://www.figma.com/deck/cp1huk0qHOO4oavTmi53Nz/-%ED%8C%80%ED%94%8C1-4%EC%A1%B0--%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C_SIMMONS?node-id=4001-539&t=mNCEgAL8OF3UGJf0-1',
     live_url: 'https://hyunjireal.github.io/resimmons/',
     keywords: ['Brand Experience', 'Non-commerce'],
     summary: '글로벌 사용자를 대상으로 시몬스의 브랜드 헤리티지와 기술력을 전달하고, 온라인 브랜드 경험을 오프라인 매장 방문으로 연결하도록 설계한 비커머스 웹사이트 프로젝트',
