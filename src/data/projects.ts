@@ -32,7 +32,7 @@ export const projects: Project[] = [
     project_type: 'AI Lunchbox Planning Mobile App',
     video_url: oneuldorak_video,
     video_ratio: '304 / 669',
-    process_url:'https://www.figma.com/deck/POth1S6YkOsven4WZd5plI/-%ED%8C%80%ED%94%8C2-4%EC%A1%B0--%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C_oneuldorak-%EC%98%A4%EB%8A%98%EB%8F%84%EB%9D%BD-?node-id=4098-19290&viewport=11%2C-81%2C0.4&t=BJNP8NpBamyvpiXc-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
+    process_url:'https://www.figma.com/deck/slGmu0PrXPeQ69RERoKXyX/oneuldorak-%EC%98%A4%EB%8A%98%EB%8F%84%EB%9D%BD-?node-id=4098-19290&t=JqCUahG8lH4UYYN6-1',
     live_url: 'https://o3osso3o.github.io/oneuldorak_new/',
     keywords: ['AI Chat-bot', 'PM'],
     summary: '보유 재료, 예산, 준비 시간을 기반으로 도시락을 추천하고, 지속적인 식비 절약을 돕도록 설계한 AI 기반 모바일 커뮤니티 앱 프로젝트',
