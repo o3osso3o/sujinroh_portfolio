@@ -18,12 +18,18 @@
   z-index: 20;
   background: var(--color_background);
 }
-.portfolio_page > .storytelling_link {
+.portfolio_page > .portfolio_links {
   position: fixed;
   z-index: 20;
+  right: clamp(1rem, 3vw, 3rem);
+  bottom: clamp(1.5rem, 5vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
 }
 .site_header,
-.storytelling_link {
+.portfolio_links {
   transition: transform 220ms ease, filter 220ms ease;
 }
 .portfolio_page[data-controls-hidden='true'] .site_header {
@@ -31,7 +37,7 @@
   filter: opacity(0);
   pointer-events: none;
 }
-.portfolio_page[data-controls-hidden='true'] > .storytelling_link {
+.portfolio_page[data-controls-hidden='true'] > .portfolio_links {
   transform: translateY(calc(100% + 3rem));
   filter: opacity(0);
   pointer-events: none;
@@ -70,7 +76,7 @@
   }
 
   .site_header,
-  .storytelling_link {
+  .portfolio_links {
     animation: intro_reveal 650ms ease-out 1700ms both;
   }
 }

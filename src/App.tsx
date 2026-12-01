@@ -12,7 +12,7 @@ export default function App() {
 
   useEffect(() => {
     const page = page_ref.current!
-    const controls = page.querySelectorAll<HTMLElement>('.site_header, .storytelling_link')
+    const controls = page.querySelectorAll<HTMLElement>('.site_header, .portfolio_links')
     let last_scroll = window.scrollY
     let direction_distance = 0
     let frame_id = 0
@@ -55,7 +55,15 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <StorytellingLink />
+      <div className="portfolio_links">
+        <a className="portfolio_pdf_link" href={`${import.meta.env.BASE_URL}portfolio.pdf`} download="Sujin_Roh_Portfolio.pdf" aria-label="Portfolio PDF 다운로드">
+          Portfolio PDF
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+          </svg>
+        </a>
+        <StorytellingLink />
+      </div>
     </div>
   )
 }

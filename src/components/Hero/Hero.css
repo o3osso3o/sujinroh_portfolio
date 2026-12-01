@@ -79,19 +79,17 @@
   letter-spacing: -0.035em;
 }
 
-.storytelling_link {
-  position: absolute;
-  right: clamp(1.5rem, 3vw, 3rem);
-  bottom: clamp(1.5rem, 5vh, 3rem);
+.storytelling_link,
+.portfolio_pdf_link {
   display: inline-flex;
   align-items: center;
   gap: var(--space_2);
-  min-height: 2.75rem;
+  min-height: 2rem;
   font-size: 0.75rem;
   text-decoration: none;
 }
 
-.storytelling_link:hover { text-decoration: underline; }
+.storytelling_link:hover, .portfolio_pdf_link:hover { text-decoration: underline; }
 .storytelling_dot {
   width: 0.625rem;
   height: 0.625rem;

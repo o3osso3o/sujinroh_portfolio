@@ -19,6 +19,12 @@ export default function Footer() {
   return <footer className="site_footer">
     <p>© 2026 SUJIN ROH</p>
     <nav aria-label="푸터 메뉴">
+      <a href={`${import.meta.env.BASE_URL}portfolio.pdf`} download="Sujin_Roh_Portfolio.pdf" aria-label="Portfolio PDF 다운로드">
+        Portfolio PDF
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+        </svg>
+      </a>
       {profile.storytelling_url && <a href={profile.storytelling_url} target="_blank" rel="noopener noreferrer">Storytelling Portfolio <ActionArrow stroke_width={2} /><span className="visually_hidden"> (새 탭에서 열림)</span></a>}
       <a href="#home" onClick={back_to_top}>Back to Top</a>
     </nav>
