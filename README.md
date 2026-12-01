@@ -66,7 +66,7 @@ vite.config.ts             Vite 설정
 
 프로젝트 데이터 편집 규칙은 [src/data/README.md](src/data/README.md)를 참고하세요. CSS 클래스와 일반 변수·함수는 snake_case, 컴포넌트와 타입은 PascalCase를 사용합니다.
 
-Inter Latin 폰트는 패키지에서 로컬로 제공하며 한글은 시스템 폰트를 사용합니다.
+영문은 Inter Latin, 한글은 Noto Sans KR 가변 웹폰트를 사용합니다. 두 폰트 모두 Fontsource 패키지에서 사이트와 함께 제공하며, Noto Sans KR은 유니코드 범위별로 나뉘어 필요한 글자에 해당하는 파일을 로드합니다.
 
 ### PDF 교체
 
