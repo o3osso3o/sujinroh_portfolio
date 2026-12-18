@@ -1,7 +1,6 @@
 import { Fragment } from 'react'
 import { certification, education, introduction, skill_groups, work } from '../../data/about'
 import type { ProfileEntry } from '../../types/portfolio'
-import Faq from './Faq'
 import './About.css'
 
 function ProfileColumn({ title, entries, stacked_detail = false }: { title: string; entries: ProfileEntry[]; stacked_detail?: boolean }) {
@@ -71,7 +70,6 @@ export default function About() {
           </div>
         </div>
       </div>
-      <Faq />
     </section>
   )
 }

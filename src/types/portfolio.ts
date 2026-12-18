@@ -33,6 +33,7 @@ export interface Project {
   live_url: string | null
   prototype_url?: string
   external_url: string | null
+  branding_url?: string
 }
 
 export interface ProjectImage {

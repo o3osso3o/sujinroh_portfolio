@@ -4,6 +4,7 @@ import { StorytellingLink } from './components/Hero/Hero'
 import HeroAbout from './components/HeroAbout/HeroAbout'
 import Works from './components/Works/Works'
 import Contact from './components/Contact/Contact'
+import Faq from './components/About/Faq'
 import Footer from './components/Footer/Footer'
 import './App.css'
 
@@ -51,6 +52,7 @@ export default function App() {
       <div className="header_slot"><Header /></div>
       <main className="portfolio_main">
         <HeroAbout />
+        <Faq />
         <Works />
         <Contact />
       </main>

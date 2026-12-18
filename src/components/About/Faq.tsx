@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './About.css'
 import AboutSlideshow from './AboutSlideshow'
 import { faq_items, faq_pending_answer } from '../../data/about'
 
