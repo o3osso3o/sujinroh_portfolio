@@ -1,13 +1,49 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './About.css'
 import AboutSlideshow from './AboutSlideshow'
 import { faq_items, faq_pending_answer } from '../../data/about'
 
 export default function Faq() {
   const [open_id, set_open_id] = useState<string | null>(faq_items[0]?.id ?? null)
+  const track_ref = useRef<HTMLDivElement>(null)
+  const content_ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const track = track_ref.current!
+    const content = content_ref.current!
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let animation: Animation | null = null
+    let entered = false
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        entered = false
+        animation?.cancel()
+        return
+      }
+      if (entered) return
+      entered = true
+      if (motion.matches) return
+      animation?.cancel()
+      animation = content.animate([
+        { opacity: 0, transform: 'translateY(80px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ], { duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 0 })
+    function update_motion() {
+      if (motion.matches) animation?.cancel()
+    }
+    observer.observe(track)
+    motion.addEventListener('change', update_motion)
+    return () => {
+      observer.disconnect()
+      animation?.cancel()
+      motion.removeEventListener('change', update_motion)
+    }
+  }, [])
 
   return (
-    <div className="about_faq">
+    <div className="about_faq_entry" ref={track_ref}>
+    <div className="about_faq" ref={content_ref}>
       <AboutSlideshow />
       <div className="about_faq_shell">
       <section className="about_faq_content" aria-labelledby="about_faq_title">
@@ -35,6 +71,7 @@ export default function Faq() {
         </div>
       </section>
       </div>
+    </div>
     </div>
   )
 }

@@ -41,7 +41,7 @@ export function AboutIntro() {
 
 export default function About() {
   return (
-    <section id="about" className="about_section" aria-labelledby="about_title">
+    <section id="about_content" className="about_section" aria-labelledby="about_title">
       <div className="about_intro_hold"><AboutIntro /></div>
       <div className="about_profile_grid">
         <ProfileColumn title="Education" entries={education} stacked_detail />

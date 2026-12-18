@@ -170,3 +170,5 @@
 }
 
 @media (max-width: 40rem) { .about_faq { width: calc(100% - 2rem); } }
+
+.about_faq_entry { background: #f0ece3; }

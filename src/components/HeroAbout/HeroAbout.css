@@ -1,62 +1,62 @@
-.hero_about_sequence {
-  --scene_height: calc(100svh - 3.75rem);
-  --hero_y: 0px;
-  --hero_scale: 1;
-  position: relative;
+.hero_about_sequence { position: relative; scroll-margin-top: 3.75rem; }
+.hero_viewport { min-height: calc(100svh - 3.75rem); display: flex; }
+.hero_about_anchor { position: absolute; top: calc(100svh - 3.75rem); }
+
+.hero_about_sequence[data-scroll-enabled='true'] { height: var(--track_height); }
+.hero_about_sequence[data-scroll-enabled='true'] .hero_about_anchor { top: var(--about_start); }
+.hero_about_sequence[data-scroll-enabled='true'] .hero_about_stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
 }
-
-.hero_scroll_track { position: relative; scroll-margin-top: 3.75rem; }
-.hero_scroll_scene { min-height: var(--scene_height); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero_about_sequence[data-scroll-enabled='true'] {
-    padding-top: var(--scene_height);
-  }
-  .hero_about_sequence[data-scroll-enabled='true'] .about_section {
-    scroll-margin-top: var(--about_anchor_offset);
-  }
-  .hero_about_sequence[data-scroll-enabled='true'] .about_profile_grid {
-    margin-top: var(--profile_gap);
-  }
-  html.hero_intro_snap {
-    scroll-snap-type: y proximity;
-  }
-  html.hero_intro_snap .about_intro_hold {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    scroll-margin-top: var(--intro_snap_top);
-  }
-  .hero_about_sequence[data-scroll-enabled='true'] .about_intro_hold {
-    height: var(--intro_hold_height);
-  }
-  html.hero_intro_snap .about_intro {
-    position: sticky;
-    top: var(--intro_snap_top);
-  }
-  .hero_about_sequence[data-scroll-enabled='true'] .hero_scroll_track {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--track_height);
-    pointer-events: none;
-  }
-  .hero_about_sequence[data-scroll-enabled='true'] .hero_scroll_scene {
-    position: sticky;
-    top: 0;
-    height: var(--scene_height);
-    z-index: 1;
-  }
-  /* Text scrolls behind the pinned visual, without changing its opacity. */
-  .hero_about_sequence[data-scroll-enabled='true'] .hero_scroll_scene::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--hero_cover_height, 0px);
-    background: var(--color_background);
-  }
-  .hero_about_sequence[data-scroll-enabled='true'] .hero_visual {
-    transform: translateY(var(--hero_y)) scale(var(--hero_scale));
-    transform-origin: top center;
-    will-change: transform;
-    pointer-events: auto;
+.hero_about_sequence[data-scroll-enabled='true'] .hero_viewport {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  pointer-events: none;
+}
+.hero_about_sequence[data-scroll-enabled='true'] .hero {
+  min-height: 0;
+  padding-block: 0;
+}
+.hero_about_sequence[data-scroll-enabled='true'] .hero_visual {
+  pointer-events: auto;
+  transform-origin: top center;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero_about_sequence[data-hero-pinned='true'][data-scroll-enabled='true'] .hero_visual {
+  transform: translateY(var(--hero_pinned_y));
+}
+.hero_about_sequence[data-hero-compact='true'][data-scroll-enabled='true'] .hero_visual {
+  transform: translateY(var(--hero_pinned_y)) scale(var(--hero_pinned_scale));
+}
+.hero_about_sequence[data-scroll-enabled='true'] .about_section {
+  position: absolute;
+  top: var(--intro_card_top);
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  padding: 0;
+}
+.hero_about_sequence[data-hero-compact='true'][data-scroll-enabled='true'] .about_section { top: var(--profile_card_top); }
+.hero_about_sequence[data-scroll-enabled='true'] .about_profile_grid { margin-top: 0; }
+.hero_about_sequence[data-scroll-enabled='true'] .about_scroll_card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  visibility: hidden;
+  transform: translateY(-50%) scale(var(--about_card_scale, 1));
+  transform-origin: center;
+}
+.hero_about_sequence[data-scroll-enabled='true'] .about_card_active { visibility: visible; }
+@media (max-width: 64rem) {
+  .hero_about_sequence[data-scroll-enabled='true'] .about_profile_grid { display: contents; }
+  .hero_about_sequence[data-scroll-enabled='true'] .about_column.about_scroll_card {
+    width: min(100%, 32rem);
+    left: 50%;
+    transform: translate(-50%, -50%) scale(var(--about_card_scale, 1));
   }
 }
